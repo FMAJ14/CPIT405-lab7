@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 7 | Unsplash Image Search</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Unsplash Image Search</h1>
+        <p>Lab 7: Asynchronous JavaScript (XHR, Fetch with Promises, Fetch with Async/Await)</p>
+    </header>
+
+    <main>
+        <section class="controls">
+            <input type="text" id="query" placeholder="Search photos, e.g. mountains" aria-label="Search term">
+
+            <fieldset class="methods">
+                <legend>Request method</legend>
+                <label><input type="radio" name="method" value="xhr" checked> XMLHttpRequest</label>
+                <label><input type="radio" name="method" value="promise"> Fetch (Promises)</label>
+                <label><input type="radio" name="method" value="async"> Fetch (Async/Await)</label>
+            </fieldset>
+
+            <button id="searchBtn" type="button">Search</button>
+        </section>
+
+        <p id="status" class="status" aria-live="polite">Type a search term and press Enter or click Search.</p>
+
+        <div id="results" class="grid"></div>
+
+        <button id="moreBtn" type="button" class="more" hidden>Load more</button>
+    </main>
+
+    <!-- Viewer for a single photo (opened by clicking an image) -->
+    <div id="viewer" class="viewer" hidden>
+        <button id="closeBtn" class="close" type="button" aria-label="Close">&times;</button>
+        <button id="prevBtn" class="nav prev" type="button" aria-label="Previous">&#8249;</button>
+        <figure>
+            <img id="viewerImg" src="" alt="">
+            <figcaption id="viewerCaption"></figcaption>
+        </figure>
+        <button id="nextBtn" class="nav next" type="button" aria-label="Next">&#8250;</button>
+    </div>
+
+    <footer>
+        Photos from <a href="https://unsplash.com/?utm_source=cpit405_lab7&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
